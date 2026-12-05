@@ -27,6 +27,8 @@ func main() {
 			switch params.Task {
 			case 1:
 				tasks.Task1(fileContents)
+			case 2:
+				tasks.Task2(fileContents)
 			default:
 				panic("Invalid task")
 			}
