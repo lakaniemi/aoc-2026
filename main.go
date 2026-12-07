@@ -29,6 +29,8 @@ func main() {
 				tasks.Task1(fileContents)
 			case 2:
 				tasks.Task2(fileContents)
+			case 3:
+				tasks.Task3(fileContents)
 			default:
 				panic("Invalid task")
 			}
