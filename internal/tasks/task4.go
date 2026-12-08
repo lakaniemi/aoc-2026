@@ -84,4 +84,13 @@ func Task4(input []byte) {
 	barcodes := readBarcodes(input)
 
 	fmt.Printf("Result (part 1): %d\n", analyzeBarCodes(barcodes))
+
+	singleBarCode := []byte{}
+	for _, value := range input {
+		if value != '\n' {
+			singleBarCode = append(singleBarCode, value)
+		}
+	}
+
+	fmt.Printf("Result (part 2): %d\n", findMinimumInstructions(singleBarCode))
 }
