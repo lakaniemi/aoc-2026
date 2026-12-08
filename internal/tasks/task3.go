@@ -63,8 +63,34 @@ func runTask3Part1(parsedInput [][]bool) int {
 	return result
 }
 
+func runTask3Part2(parsedInput [][]bool) int {
+	result := 0
+
+	maxSize := min(len(parsedInput[0]), len(parsedInput))
+
+	for size := 1; size < maxSize; size++ {
+		for y := 0; y < len(parsedInput)-size; y++ {
+			for x := 0; x < len(parsedInput[y])-size; x++ {
+				for rotationOffset := 0; rotationOffset < size; rotationOffset++ {
+					isTopLeftCornerTree := parsedInput[y][x+rotationOffset]
+					isTopRightCornerTree := parsedInput[y+rotationOffset][x+size]
+					isBottomLeftCornerTree := parsedInput[y+size-rotationOffset][x]
+					isBottomRightCornerTree := parsedInput[y+size][x+size-rotationOffset]
+					if isTopLeftCornerTree && isTopRightCornerTree && isBottomLeftCornerTree && isBottomRightCornerTree {
+						result++
+					}
+				}
+
+			}
+		}
+	}
+
+	return result
+}
+
 func Task3(input []byte) {
 	parsedInput := construct2DSlice(input)
 
 	fmt.Printf("Result (part 1): %d\n", runTask3Part1(parsedInput))
+	fmt.Printf("Result (part 2): %d\n", runTask3Part2(parsedInput))
 }
